@@ -23,6 +23,7 @@ module.exports = (async function config() {
         '@typescript-eslint/return-await': 'off',
         '@typescript-eslint/no-confusing-void-expression': 'off',
         '@eslint-community/eslint-comments/require-description': 'off',
+        'no-console': 'off'
       }
     }
   ]

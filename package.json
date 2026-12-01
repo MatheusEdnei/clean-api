@@ -4,11 +4,16 @@
   "description": "Repositório contendo o código da api criada no curso NodeJs, Typescript, TDD, DDD, Clean Architecture e SOLID",
   "main": "index.js",
   "scripts": {
-    "test": "jest --passWithNoTests",
+    "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",
+    "test:verbose": "jest --passWithNoTests",
+    "test:unit": "npm test -- --watch -c jest-unit-config.js",
+    "test:integration": "npm test -- --watch -c jest-integration-config.js",
     "lint": "eslint . --ext .ts",
     "prepare": "husky",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:staged": "npm test --findRelatedTests",
+    "test:ci": "npm test -- --coverage"
   },
   "lint-staged": {
     "*.ts": [
