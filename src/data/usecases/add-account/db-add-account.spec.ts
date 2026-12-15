@@ -39,4 +39,15 @@ describe('DbAddAccount Usecase', () => {
         await sut.add(accountData);
         expect(encryptSpy).toHaveBeenCalledWith('valid_password')
     });
+
+    it('Should throw if Encrypter throws', async () => {
+        const { sut, encrypterStub } = makeSut();
+        jest.spyOn(encrypterStub, 'encrypt').mockRejectedValueOnce(new Error());
+        const accountData = {
+            name: 'valid_name',
+            email: 'valid_email',
+            password: 'valid_password'
+        }
+        await expect(sut.add(accountData)).rejects.toThrow();
+    });
 });
