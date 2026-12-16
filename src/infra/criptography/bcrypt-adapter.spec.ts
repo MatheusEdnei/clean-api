@@ -25,4 +25,11 @@ describe('Bcrypt Adapter',() => {
         const hash = await sut.encrypt('any_value');
         expect(hash).toBe('hash');    
     })
+
+    it('Should throw if bcrypt throws', async () => {
+        const sut = makeSut();
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+        jest.spyOn(bcrypt, 'hash').mockRejectedValueOnce(new Error() as never);
+        await expect(sut.encrypt('any_value')).rejects.toThrow();    
+    })
 }); 
