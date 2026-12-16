@@ -34,6 +34,7 @@
   },
   "homepage": "https://github.com/MatheusEdnei/clean-api#readme",
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.6",
     "@types/validator": "^13.15.11",
@@ -45,6 +46,7 @@
     "ts-jest": "^29.4.15"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "validator": "^13.15.35"
   }
 }
