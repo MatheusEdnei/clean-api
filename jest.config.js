@@ -11,6 +11,8 @@ module.exports = {
     '!src/**/*.spec.ts',
     '!src/**/*.test.ts',
     '!src/**/index.ts',
+    '!src/data/usecases/add-account/db-add-account-protocols.ts',
+    '!src/presentation/controllers/signup/signup-protocols.ts'
   ],
   transform: {
     ...tsJestTransformCfg,
