@@ -1,12 +1,13 @@
 module.exports = {
   mongodbMemoryServerOptions: {
     binary: {
-      version: '4.0.3',
-      skipMD5: true,
+      version: '7.0.14',
+      skipMD5: true
     },
-    autoStart: false,
+    autoStart: true,
     instance: {
-        dbName: 'jest'
-    },
-  },
-};
+      dbName: 'jest',
+      ip: '127.0.0.1'
+    }
+  }
+}
