@@ -13,8 +13,10 @@ describe('Account Mongo Repository', () => {
         await MongoHelper.disconnect()
     }, 30000);
 
+    const makeSut = (): AccountMongoRepository => new AccountMongoRepository()
+
     it('Should return an account on success', async () => {
-        const sut = new AccountMongoRepository();
+        const sut = makeSut();
         const account = await sut.add({
             name: 'any_name',
             email: 'any_email@mail.com',
