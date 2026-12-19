@@ -7,12 +7,14 @@ export class AccountMongoRepository implements AddAccountRepository {
     async add (accountData: AddAccountModel): Promise<AccountModel> {
         const accountCollection = MongoHelper.getCollection('account');
         const result = await accountCollection.insertOne(accountData)
-
-        return {
+        const account = {
             id: result.insertedId.toHexString(),
             name: accountData.name,
             email: accountData.email,
             password: accountData.password
-        };
+        }
+
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+        return MongoHelper.map(account) as AccountModel;
     }
 }
