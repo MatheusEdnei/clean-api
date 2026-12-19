@@ -8,7 +8,7 @@ export class AccountMongoRepository implements AddAccountRepository {
         const accountCollection = MongoHelper.getCollection('account');
         const result = await accountCollection.insertOne(accountData)
         const account = {
-            id: result.insertedId.toHexString(),
+            _id: result.insertedId.toHexString(),
             name: accountData.name,
             email: accountData.email,
             password: accountData.password
