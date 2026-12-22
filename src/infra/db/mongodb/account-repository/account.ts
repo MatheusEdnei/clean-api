@@ -5,10 +5,10 @@ import { MongoHelper } from "../helpers/mongo-helper";
 
 export class AccountMongoRepository implements AddAccountRepository {
     async add (accountData: AddAccountModel): Promise<AccountModel> {
-        const accountCollection = MongoHelper.getCollection('account');
-        const result = await accountCollection.insertOne(accountData)
+        const accountCollection = await MongoHelper.getCollection('account');
+        const result = await accountCollection?.insertOne(accountData)
         const account = {
-            _id: result.insertedId.toHexString(),
+            _id: result?.insertedId.toHexString(),
             name: accountData.name,
             email: accountData.email,
             password: accountData.password
