@@ -14,8 +14,8 @@ describe('Account Mongo Repository', () => {
     }, 30000);
 
     beforeEach(async () => {
-        const accountCollection = MongoHelper.getCollection('accounts');
-        await accountCollection.deleteMany({});
+        const accountCollection = await MongoHelper.getCollection('accounts');
+        await accountCollection?.deleteMany({});
     })
 
     const makeSut = (): AccountMongoRepository => new AccountMongoRepository()
