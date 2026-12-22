@@ -33,4 +33,17 @@ describe('Account Mongo Repository', () => {
         expect(account.email).toBe('any_email@mail.com');
         expect(account.password).toBe('any_password');
     })
+
+    it('Should throw if Mongo Helper throws', async () => {
+        const sut = makeSut();
+        jest.spyOn(MongoHelper, 'getCollection').mockImplementationOnce(() => {
+            throw new Error()
+        })
+        const account = {
+            name: 'any_name',
+            email: 'any_email@mail.com',
+            password: 'any_password'
+        };
+        await expect(sut.add(account)).rejects.toThrow();
+    })
 })
