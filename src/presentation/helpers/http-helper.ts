@@ -6,9 +6,10 @@ export const badRequest = (error: Error): HttpResponse => ({
         body: error,
 })
 
-export const serverError = (): HttpResponse => ({
+export const serverError = (error: Error): HttpResponse => ({
         statusCode: 500,
-        body: new ServerError(),
+        // eslint-disable-next-line @typescript-eslint/non-nullable-type-assertion-style, @typescript-eslint/no-unsafe-type-assertion
+        body: new ServerError(error.stack as string),
 })
 
 export const ok = (data: any): HttpResponse => ({
