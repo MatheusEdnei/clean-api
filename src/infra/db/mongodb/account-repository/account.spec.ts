@@ -3,10 +3,10 @@ import { AccountMongoRepository } from './account';
 
 describe('Account Mongo Repository', () => {
     beforeAll(async () => {
-    if (!process.env.MONGO_URL) {
-        throw new Error('MONGO_URL ausente — globalSetup do @shelf/jest-mongodb não injetou a URI')
-    }
-    await MongoHelper.connect(process.env.MONGO_URL)
+        if (!process.env.MONGO_URL) {
+            throw new Error('MONGO_URL ausente — globalSetup do @shelf/jest-mongodb não injetou a URI')
+        }
+        await MongoHelper.connect(process.env.MONGO_URL)
     }, 30000)
 
     afterAll(async () => {
